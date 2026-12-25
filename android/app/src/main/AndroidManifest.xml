@@ -38,6 +38,7 @@
          family (db without -wal, receipt without db), which the fail-closed
          startup gate rejects. Kelivo ships its own backup (WebDAV/S3/local
          export), so system backup is disabled. -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
     <application
         android:label="Kelivo"
         android:name=".KelivoApplication"
@@ -172,6 +173,12 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+    <provider
+        android:name="rikka.shizuku.ShizukuProvider"
+        android:authorities="${applicationId}.shizuku"
+        android:multiprocess="true"
+        android:exported="true"
+        android:enabled="true" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
