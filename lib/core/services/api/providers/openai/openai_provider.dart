@@ -284,7 +284,6 @@ Stream<StreamChunk> sendOpenAIStream(
     config: config,
     spec: spec,
     reasoning: reasoning,
-    protectResponsesMedia: media?.hasMedia == true,
     transport: config.useResponseApi == true
         ? ReasoningTransport.responses
         : ReasoningTransport.chatCompletions,
@@ -329,7 +328,6 @@ Stream<StreamChunk> sendOpenAIStream(
     request.bodyBytes,
     ProviderKind.openai,
     outputBytes,
-    projection: media?.tokenProjection,
   );
 
   // Non-streaming path: parse one-shot JSON and optionally follow tool calls.
