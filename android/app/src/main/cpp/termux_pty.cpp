@@ -1,6 +1,6 @@
 // Derived from Termux terminal-emulator JNI (GPL-3.0-or-later):
 // https://github.com/termux/termux-app
-// JNI class: com.psyche.kelivo.workspace.PtyJni
+// JNI class: com.psyche.kelivo.neck.workspace.PtyJni
 
 #include <jni.h>
 #include <android/log.h>
