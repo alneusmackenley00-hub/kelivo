@@ -1831,13 +1831,8 @@ class StreamingState {
   List<TokenUsage> get requestUsages {
     final previous = ctx.assistantMessage;
     final completed = partsHandler.completedRequests;
-    final hasPrevious =
-        _previousUsage.totalTokens > 0 ||
-        previous.finishUsage?.dispatchedAtMicros != null ||
-        previous.requestUsages.isNotEmpty;
-    if (!hasPrevious && completed.isEmpty && (requestCount ?? 0) <= 1) {
-      return const [];
-    }
+    final hasPrevious = _previousUsage.totalTokens > 0;
+    if (!hasPrevious && completed.isEmpty) return const [];
     // A continuation may start from a message without request boundaries.
     // Never count that older aggregate as one long prompt.
     if (hasPrevious &&
@@ -1849,19 +1844,10 @@ class StreamingState {
       if (previous.requestUsages.isNotEmpty)
         ...previous.requestUsages
       else if (hasPrevious)
-        _previousUsage.copyWith(
-          dispatchedAtMicros: previous.finishUsage?.dispatchedAtMicros,
-        ),
+        _previousUsage,
       ...completed,
       if (usage case final current?) current,
     ];
-    // An unsuccessful retry or continuation can leave one served request
-    // across multiple attempts. Keep its time even when the last attempt failed.
-    if (requests.length == 1 &&
-        (requestCount ?? 0) > 1 &&
-        requests.single.dispatchedAtMicros != null) {
-      return requests;
-    }
     return requests.length > 1 ? requests : const [];
   }
 
