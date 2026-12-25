@@ -49,7 +49,6 @@ class _CreateWorkspaceDraft {
   final String? hostPath;
 }
 
-
 /// Opens the create-workspace sheet (mobile) or dialog (desktop).
 Future<Workspace?> showCreateWorkspaceFlow(BuildContext context) async {
   final provider = context.read<WorkspaceProvider>();
@@ -525,8 +524,8 @@ class _CreateWorkspaceForm extends StatefulWidget {
 
 class _CreateWorkspaceFormState extends State<_CreateWorkspaceForm> {
   final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _pathController = TextEditingController();
   _CreateWorkspaceMode _mode = _CreateWorkspaceMode.managed;
+  final TextEditingController _pathController = TextEditingController();
   String? _pathError;
 
   @override
@@ -541,18 +540,21 @@ class _CreateWorkspaceFormState extends State<_CreateWorkspaceForm> {
     if (name.isEmpty) return;
     if (_mode == _CreateWorkspaceMode.linked) {
       final raw = _pathController.text.trim();
-      if (!p.isAbsolute(raw)) {
-        setState(() => _pathError = AppLocalizations.of(context)!.workspaceMgmtLinkedPathInvalid);
+      final l10n = AppLocalizations.of(context)!;
+      if (!p.isAbsolute(raw) || !await Directory(raw).exists()) {
+        if (mounted) {
+          setState(() => _pathError = l10n.workspaceMgmtLinkedPathInvalid);
+        }
         return;
       }
       final normalized = p.normalize(raw);
-      if (!await Directory(normalized).exists()) {
-        setState(() => _pathError = AppLocalizations.of(context)!.workspaceMgmtLinkedPathInvalid);
-        return;
-      }
-      _pathController.text = normalized;
+      if (!mounted) return;
       Navigator.of(context).pop(
-        _CreateWorkspaceDraft(name: name, mode: _mode, hostPath: normalized),
+        _CreateWorkspaceDraft(
+          name: name,
+          mode: _mode,
+          hostPath: normalized,
+        ),
       );
       return;
     }
@@ -617,34 +619,34 @@ class _CreateWorkspaceFormState extends State<_CreateWorkspaceForm> {
             trailing: _kindCheck(_mode == _CreateWorkspaceMode.linked),
             onTap: () => setState(() => _mode = _CreateWorkspaceMode.linked),
           ),
-          if (_mode == _CreateWorkspaceMode.linked) ...[
-            const IosRowDivider(),
-            SectionCard(
-              children: [
-                IosFormTextField(
-                  label: l10n.workspaceMgmtLinkedPathLabel,
-                  controller: _pathController,
-                  hintText: l10n.workspaceMgmtLinkedPathHint,
-                  inlineLabel: false,
-                  autofocus: false,
-                  onChanged: (_) => setState(() => _pathError = null),
-                ),
-                if (_pathError != null)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                    child: Text(
-                      _pathError!,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
         ],
       ),
+      if (_mode == _CreateWorkspaceMode.linked) ...[
+        IosSectionHeader(text: l10n.workspaceMgmtLinkedPathLabel),
+        SectionCard(
+          children: [
+            IosFormTextField(
+              label: l10n.workspaceMgmtLinkedPathLabel,
+              controller: _pathController,
+              hintText: l10n.workspaceMgmtLinkedPathHint,
+              inlineLabel: false,
+              autofocus: false,
+              onChanged: (_) => setState(() => _pathError = null),
+            ),
+            if (_pathError != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+                child: Text(
+                  _pathError!,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
     ];
     final actions = FormSheetActions(
       key: const ValueKey<String>('workspaces-create-confirm'),
@@ -689,32 +691,14 @@ Future<Workspace?> _materializeWorkspace(
     case _CreateWorkspaceMode.importFromFolder:
       return _importFromFolder(context, provider, draft.name);
     case _CreateWorkspaceMode.linked:
-      return _createLinkedWorkspace(context, provider, draft);
-  }
-}
-
-Future<Workspace?> _createLinkedWorkspace(
-  BuildContext context,
-  WorkspaceProvider provider,
-  _CreateWorkspaceDraft draft,
-) async {
-  final l10n = AppLocalizations.of(context)!;
-  final path = (draft.hostPath ?? '').trim();
-  if (path.isEmpty || !p.isAbsolute(path)) {
-    if (context.mounted) {
-      showAppSnackBar(
-        context,
-        message: l10n.workspaceMgmtLinkedPathInvalid,
-        type: NotificationType.error,
+      final host = draft.hostPath;
+      if (host == null || host.isEmpty) return null;
+      return provider.create(
+        name: draft.name,
+        kind: WorkspaceKind.linked,
+        hostPath: host,
       );
-    }
-    return null;
   }
-  return provider.create(
-    name: draft.name,
-    kind: WorkspaceKind.linked,
-    hostPath: path,
-  );
 }
 
 Future<Workspace?> _importFromFolder(
