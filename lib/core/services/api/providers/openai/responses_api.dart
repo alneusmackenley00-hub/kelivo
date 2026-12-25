@@ -281,7 +281,6 @@ Stream<StreamChunk> runOpenAIResponsesToolFollowUps({
         config: config,
         spec: spec,
         reasoning: reasoning,
-        protectResponsesMedia: media?.hasMedia == true,
         transport: ReasoningTransport.responses,
       );
       final extraCfg = customBody(config, modelId, assistantBody: extraBody);
@@ -459,7 +458,6 @@ Stream<StreamChunk> runOpenAIResponsesToolFollowUps({
               lastRequest.bodyBytes,
               ProviderKind.openai,
               completionBytes,
-              projection: media?.tokenProjection,
             ),
       );
     },
