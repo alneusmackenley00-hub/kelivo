@@ -1,4 +1,4 @@
-package com.psyche.kelivo.background
+package com.psyche.kelivo.neck.background
 
 import android.Manifest
 import android.app.Activity
@@ -22,9 +22,9 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.psyche.kelivo.MainActivity
-import com.psyche.kelivo.KelivoApplication
-import com.psyche.kelivo.R
+import com.psyche.kelivo.neck.MainActivity
+import com.psyche.kelivo.neck.KelivoApplication
+import com.psyche.kelivo.neck.R
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import java.lang.ref.WeakReference
