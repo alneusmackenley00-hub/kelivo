@@ -1,4 +1,4 @@
-package com.psyche.kelivo.background
+package com.psyche.kelivo.neck.background
 
 import kotlin.math.max
 import kotlin.math.min
