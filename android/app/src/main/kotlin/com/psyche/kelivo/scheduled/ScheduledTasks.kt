@@ -1,4 +1,4 @@
-package com.psyche.kelivo.scheduled
+package com.psyche.kelivo.neck.scheduled
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -9,7 +9,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import com.psyche.kelivo.KelivoApplication
+import com.psyche.kelivo.neck.KelivoApplication
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import org.json.JSONArray
@@ -20,7 +20,7 @@ import java.util.UUID
 /** Native storage is the single owner: alarms also work without a Dart isolate. */
 class ScheduledTasks(private val app: KelivoApplication) {
     companion object {
-        const val FIRE = "com.psyche.kelivo.scheduled.FIRE"
+        const val FIRE = "com.psyche.kelivo.neck.scheduled.FIRE"
         private const val LIMIT_MS = 10 * 60 * 1000L
     }
     private val prefs = app.getSharedPreferences("kelivo_scheduled_tasks", Context.MODE_PRIVATE)
