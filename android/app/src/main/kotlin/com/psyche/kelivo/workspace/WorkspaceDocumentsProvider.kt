@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package com.psyche.kelivo.neck.workspace
 
 import android.content.ContentResolver
 import android.content.Context
@@ -17,7 +17,7 @@ import android.provider.DocumentsContract.Root
 import android.provider.DocumentsProvider
 import android.system.Os
 import android.webkit.MimeTypeMap
-import com.psyche.kelivo.R
+import com.psyche.kelivo.neck.R
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
