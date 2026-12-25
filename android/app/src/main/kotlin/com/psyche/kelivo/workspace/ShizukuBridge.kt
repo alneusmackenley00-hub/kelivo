@@ -14,7 +14,7 @@ import org.json.JSONObject
  * not need a compile-time dependency on the Shizuku library.
  */
 object ShizukuBridge {
-    private const val SHIZUKU_PKG = "moe.shizuku.manager"
+    private const val SHIZUKU_PKG = "moe.shizuku.privileged.api"
     private const val REQUEST_CODE = 9002
 
     private val shizukuClass: Class<*>? by lazy {
@@ -38,7 +38,8 @@ object ShizukuBridge {
         if (shizukuClass == null) return false
         if (context == null) return true
         return try {
-            context.packageManager.getPackageInfo(SHIZUKU_PKG, 0) != null
+            context.packageManager.getPackageInfo(SHIZUKU_PKG, 0) != null ||
+                context.packageManager.getPackageInfo("moe.shizuku.manager", 0) != null
         } catch (_: Throwable) {
             false
         }
