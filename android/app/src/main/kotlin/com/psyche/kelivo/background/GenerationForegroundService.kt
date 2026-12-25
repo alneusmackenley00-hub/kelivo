@@ -1,4 +1,4 @@
-package com.psyche.kelivo.background
+package com.psyche.kelivo.neck.background
 
 import android.app.Service
 import android.content.Intent
@@ -6,7 +6,7 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
-import com.psyche.kelivo.KelivoApplication
+import com.psyche.kelivo.neck.KelivoApplication
 
 class GenerationForegroundService : Service() {
     companion object { const val STOP = "kelivo.background.STOP" }
