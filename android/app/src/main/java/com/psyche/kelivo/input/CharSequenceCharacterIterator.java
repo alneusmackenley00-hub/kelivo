@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.psyche.kelivo.input;
+package com.psyche.kelivo.neck.input;
 
 
 import java.text.CharacterIterator;
