@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package com.psyche.kelivo.neck.workspace
 
 import org.junit.Assert.*
 import org.junit.Rule
@@ -98,13 +98,13 @@ class WorkspaceProcessOwnerTest {
     ): WorkspaceProcessOwner {
         stat(100, 100)
         return WorkspaceProcessOwner(
-            "com.psyche.kelivo", temporary.root, 10000, 100,
+            "com.psyche.kelivo.neck", temporary.root, 10000, 100,
             signalExit = signal, exitTimeoutMillis = 0,
         )
     }
 
     private fun markers(run: String = "mcp-old") = mapOf(
-        "KELIVO_WORKSPACE_APP" to "com.psyche.kelivo",
+        "KELIVO_WORKSPACE_APP" to "com.psyche.kelivo.neck",
         "KELIVO_WORKSPACE_OWNER" to "10:10:old-instance",
         "KELIVO_WORKSPACE_RUN" to run,
     )
