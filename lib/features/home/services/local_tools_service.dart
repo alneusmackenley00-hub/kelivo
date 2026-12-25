@@ -41,6 +41,7 @@ class LocalToolNames {
   static const String currentLocation = 'get_current_location';
   static const String appControl = 'kelivo';
   static const String phoneControl = 'phone_control';
+  static const String shizukuShell = 'shizuku_shell';
   static const String browser = BrowserToolsService.toolName;
   static const String weather = 'get_weather';
   static const String healthSummary = 'get_health_summary';
@@ -59,6 +60,7 @@ class LocalToolNames {
     ...calendarTools,
     currentLocation,
     phoneControl,
+    shizukuShell,
     appControl,
     browser,
     weather,
@@ -92,6 +94,9 @@ class DeviceLocalTools {
   static bool get phoneControlSupported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
+  static bool get shizukuSupported =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
   static Future<PhoneControlStatus?> phoneControlStatus() async {
     if (!phoneControlSupported) return null;
     try {
@@ -107,6 +112,18 @@ class DeviceLocalTools {
       return null;
     } on PlatformException {
       return null;
+    }
+  }
+
+  static Future<bool> shizukuRequestPermission() async {
+    if (!shizukuSupported) return false;
+    try {
+      final result = await _channel.invokeMethod<bool>('shizukuRequestPermission');
+      return result ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
     }
   }
 
@@ -436,6 +453,8 @@ class LocalToolsService {
             }.contains(defaultTargetPlatform);
       case LocalToolNames.phoneControl:
         return DeviceLocalTools.phoneControlSupported;
+      case LocalToolNames.shizukuShell:
+        return DeviceLocalTools.shizukuSupported;
       case LocalToolNames.screenTime:
         return DeviceLocalTools.screenTimeSupported;
       case LocalToolNames.calendarQuery:
@@ -474,6 +493,8 @@ class LocalToolsService {
         return AppCommand.definition;
       case LocalToolNames.phoneControl:
         return _phoneControlDefinition;
+      case LocalToolNames.shizukuShell:
+        return _shizukuDefinition;
       case LocalToolNames.timeInfo:
         return _timeInfoDefinition;
       case LocalToolNames.clipboard:
@@ -596,6 +617,10 @@ class LocalToolsService {
         DeviceLocalTools.phoneControlSupported) {
       return _invokeDeviceTool('phoneControl', args);
     }
+    if (name == LocalToolNames.shizukuShell &&
+        DeviceLocalTools.shizukuSupported) {
+      return _invokeDeviceTool('shizukuShell', args);
+    }
     if (name == LocalToolNames.weather &&
         DeviceLocalTools.iosDeviceToolsSupported) {
       await DeviceLocalTools.prefetchIosCapabilities();
@@ -640,6 +665,29 @@ class LocalToolsService {
   }
 
   static const MethodChannel _deviceToolsChannel = DeviceLocalTools._channel;
+
+  static const Map<String, dynamic> _shizukuDefinition = {
+    'type': 'function',
+    'function': {
+      'name': LocalToolNames.shizukuShell,
+      'description':
+          'Run a shell command on this Android device through Shizuku (privileged ADB access).\n'
+          'Use only when explicitly requested. Returns exit code, stdout and stderr.',
+      'parameters': {
+        'type': 'object',
+        'properties': {
+          'command': {'type': 'string', 'description': 'Shell command to run via Shizuku.'},
+          'timeoutMs': {
+            'type': 'integer',
+            'minimum': 1000,
+            'maximum': 60000,
+            'description': 'Max execution time in milliseconds.',
+          },
+        },
+        'required': ['command'],
+      },
+    },
+  };
 
   static const Map<String, dynamic> _phoneControlDefinition = {
     'type': 'function',
