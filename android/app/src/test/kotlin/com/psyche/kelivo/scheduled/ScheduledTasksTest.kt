@@ -1,8 +1,8 @@
-package com.psyche.kelivo.scheduled
+package com.psyche.kelivo.neck.scheduled
 
 import android.app.AlarmManager
 import android.content.Context
-import com.psyche.kelivo.KelivoApplication
+import com.psyche.kelivo.neck.KelivoApplication
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.StandardMethodCodec
