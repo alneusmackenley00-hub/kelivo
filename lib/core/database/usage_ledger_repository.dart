@@ -9,7 +9,6 @@ import 'package:collection/collection.dart';
 
 import '../models/usage_event.dart';
 import '../models/token_usage.dart';
-import '../models/time_pricing.dart';
 import '../utils/model_cost.dart';
 import 'app_database.dart';
 
@@ -184,9 +183,9 @@ final class UsageRequestRow {
 
   /// Only annotate an event when the current schedule reproduces the
   /// recorded charge. Editing rates must not relabel a different price.
-  ({int? threshold, PricePeriod? period})? priceDetails(UsagePrice? price) {
+  int? priceThreshold(UsagePrice? price) {
     if (price == null ||
-        (price.tiers.isEmpty && price.schedule == null) ||
+        price.tiers.isEmpty ||
         costMicros == null ||
         currency != price.currency ||
         media != null) {
@@ -198,14 +197,8 @@ final class UsageRequestRow {
       cachedTokens: cacheReadTokens,
       cacheWriteTokens: cacheWriteTokens,
     );
-    final quote = price.quote(usage, at: timestamp);
-    if (quote.micros.round() != costMicros) return null;
-    return (
-      threshold: price.tiers.isEmpty
-          ? null
-          : price.ratesFor(inputTokens).threshold,
-      period: quote.period,
-    );
+    if (price.micros(usage).round() != costMicros) return null;
+    return price.ratesFor(inputTokens).threshold;
   }
 }
 
@@ -724,7 +717,7 @@ class UsageLedgerRepository {
     final rows = await _db
         .customSelect(
           '''
-      SELECT message_id, timestamp, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens
+      SELECT message_id, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens
       FROM usage_event_rows
       WHERE message_id IN (${List.filled(ids.length, '?').join(',')})
         AND source = 'live' AND media_usage_json IS NULL
@@ -742,7 +735,6 @@ class UsageLedgerRepository {
   }
 
   static TokenUsage _requestTokens(QueryRow row) => TokenUsage(
-    dispatchedAtMicros: row.read<int>('timestamp'),
     promptTokens: row.read<int>('input_tokens'),
     completionTokens: row.read<int>('output_tokens'),
     cachedTokens: row.read<int>('cache_read_tokens'),
@@ -900,7 +892,7 @@ class UsageLedgerRepository {
       final rows = await _db
           .customSelect(
             '''
-        SELECT id, timestamp, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
+        SELECT id, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
           CASE WHEN source = 'backfill' THEN (
             SELECT extras_json FROM message_rows m
             WHERE m.id = usage_event_rows.message_id
@@ -912,7 +904,7 @@ class UsageLedgerRepository {
           -- its recorded total covered multiple requests. Keep its charge.
           AND (source != 'backfill' OR EXISTS (
             SELECT 1 FROM message_rows m WHERE m.id = usage_event_rows.message_id
-              ${price.perRequestMicros == null || price.schedule != null ? '' : 'AND $_aggregateReply'}
+              ${price.perRequestMicros == null ? '' : 'AND $_aggregateReply'}
           ))
         ORDER BY id LIMIT 256;
       ''',
@@ -929,8 +921,7 @@ class UsageLedgerRepository {
           final usage = _requestTokens(row);
           final aggregate = row.readNullable<String>('aggregate_extras');
           int micros;
-          if (aggregate == null ||
-              (price.perRequestMicros == null && price.tiers.isEmpty)) {
+          if (aggregate == null) {
             micros = price.micros(usage).round();
           } else {
             final extras = jsonDecode(aggregate) as Map;
@@ -942,13 +933,8 @@ class UsageLedgerRepository {
             final pair = usage.splitPair(TokenUsage.fromJson(last));
             if (pair == null) continue;
             micros =
-                price.micros(pair.first, at: usage.dispatchedAt).round() +
-                price
-                    .micros(
-                      pair.last,
-                      at: pair.last.dispatchedAt ?? usage.dispatchedAt,
-                    )
-                    .round();
+                price.micros(pair.first).round() +
+                price.micros(pair.last).round();
           }
           batch.customStatement(
             'UPDATE usage_event_rows SET cost_micros = ?, currency = ? WHERE id = ?',
@@ -1006,11 +992,6 @@ class UsageLedgerRepository {
         final filter =
             'provider_id = ? AND model_id = ? AND media_usage_json IS NULL $and';
         final args = [providerId, modelId, ...scopeValues];
-        if (price.schedule != null) {
-          // Only scheduled models require per-row time zone conversion.
-          await _repriceIndividually(price, filter, args);
-          continue;
-        }
         if (price.perRequestMicros case final fixed?) {
           // Live requests and already split imports are one charge per row.
           // Only older aggregate replies need the bounded recovery below.
