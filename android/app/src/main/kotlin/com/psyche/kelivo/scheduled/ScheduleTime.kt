@@ -1,4 +1,4 @@
-package com.psyche.kelivo.scheduled
+package com.psyche.kelivo.neck.scheduled
 
 import java.time.Instant
 import java.time.LocalDate
