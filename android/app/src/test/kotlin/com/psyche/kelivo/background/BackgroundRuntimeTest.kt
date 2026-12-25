@@ -1,4 +1,4 @@
-package com.psyche.kelivo.background
+package com.psyche.kelivo.neck.background
 
 import android.app.Activity
 import android.app.AppOpsManager
@@ -11,10 +11,10 @@ import android.os.Looper
 import android.os.PowerManager
 import android.view.View
 import android.widget.LinearLayout
-import com.psyche.kelivo.KelivoApplication
-import com.psyche.kelivo.DeviceLocalToolsHandler
+import com.psyche.kelivo.neck.KelivoApplication
+import com.psyche.kelivo.neck.DeviceLocalToolsHandler
 import org.json.JSONObject
-import com.psyche.kelivo.workspace.WorkspacePlugin
+import com.psyche.kelivo.neck.workspace.WorkspacePlugin
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.StandardMethodCodec
