@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package com.psyche.kelivo.neck
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -12,12 +12,12 @@ import android.os.StatFs
 import android.provider.OpenableColumns
 import android.provider.DocumentsContract
 import android.webkit.MimeTypeMap
-import com.psyche.kelivo.input.FlutterEditorInputPlugin
+import com.psyche.kelivo.neck.input.FlutterEditorInputPlugin
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.FlutterSurfaceView
 import io.flutter.embedding.android.FlutterView
 import io.flutter.embedding.engine.FlutterEngine
-import com.psyche.kelivo.workspace.WorkspacePlugin
+import com.psyche.kelivo.neck.workspace.WorkspacePlugin
 import io.flutter.plugin.common.MethodChannel
 import com.crazecoder.openfile.OpenFilePlugin
 import com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsPlugin
