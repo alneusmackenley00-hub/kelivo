@@ -1,9 +1,9 @@
-package com.psyche.kelivo.scheduled
+package com.psyche.kelivo.neck.scheduled
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.psyche.kelivo.KelivoApplication
+import com.psyche.kelivo.neck.KelivoApplication
 
 /** Only claims and hands off work. Never waits for Flutter or a model reply. */
 class ScheduledTaskReceiver : BroadcastReceiver() {
