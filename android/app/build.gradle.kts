@@ -125,8 +125,6 @@ tasks.findByName("preBuild")?.dependsOn("fetchProot")
 
 dependencies {
     implementation("androidx.browser:browser:1.9.0")
-    implementation("dev.rikka.shizuku:api:13.1.5")
-    implementation("dev.rikka.shizuku:provider:13.1.5")
     implementation("org.tukaani:xz:1.10")
     // Required for core library desugaring (used by flutter_local_notifications)
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
