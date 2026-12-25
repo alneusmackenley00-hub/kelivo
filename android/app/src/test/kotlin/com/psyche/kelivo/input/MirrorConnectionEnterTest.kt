@@ -1,4 +1,4 @@
-package com.psyche.kelivo.input
+package com.psyche.kelivo.neck.input
 
 import android.view.KeyEvent
 import android.view.View
