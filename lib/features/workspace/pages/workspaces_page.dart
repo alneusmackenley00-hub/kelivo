@@ -47,6 +47,7 @@ class _CreateWorkspaceDraft {
   final String name;
   final _CreateWorkspaceMode mode;
   final String? hostPath;
+}
 
 
 /// Opens the create-workspace sheet (mobile) or dialog (desktop).
