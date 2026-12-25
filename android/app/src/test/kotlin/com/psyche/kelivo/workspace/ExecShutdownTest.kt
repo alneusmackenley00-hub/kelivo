@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package com.psyche.kelivo.neck.workspace
 
 import android.os.Looper
 import io.flutter.plugin.common.EventChannel
