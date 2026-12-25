@@ -1,12 +1,12 @@
-package com.psyche.kelivo
+package com.psyche.kelivo.neck
 
 import android.app.Application
 import android.os.Build
-import com.psyche.kelivo.background.BackgroundRuntime
-import com.psyche.kelivo.workspace.WorkspacePlugin
-import com.psyche.kelivo.scheduled.ScheduledTasks
-import com.psyche.kelivo.input.CursorAnchorPlugin
-import com.psyche.kelivo.input.NativeMessageInputPlugin
+import com.psyche.kelivo.neck.background.BackgroundRuntime
+import com.psyche.kelivo.neck.workspace.WorkspacePlugin
+import com.psyche.kelivo.neck.scheduled.ScheduledTasks
+import com.psyche.kelivo.neck.input.CursorAnchorPlugin
+import com.psyche.kelivo.neck.input.NativeMessageInputPlugin
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 
