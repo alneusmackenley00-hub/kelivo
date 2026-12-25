@@ -1,4 +1,4 @@
-package com.psyche.kelivo.input
+package com.psyche.kelivo.neck.input
 
 import android.content.ClipboardManager
 import android.content.Context
