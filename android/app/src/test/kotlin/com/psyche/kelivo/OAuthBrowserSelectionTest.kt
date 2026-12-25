@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package com.psyche.kelivo.neck
 
 import android.content.ComponentName
 import android.content.Intent
