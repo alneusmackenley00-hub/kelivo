@@ -84,11 +84,11 @@ class DeviceLocalToolsHandler(private val context: Context) {
                     }
                 }
                 "shizukuStatus" -> {
-                    val json = "{\"running\":${ShizukuBridge.isRunning()},\"granted\":${ShizukuBridge.isGranted()},\"installed\":${ShizukuBridge.isInstalled()}}"
+                    val json = "{\"installed\":${ShizukuBridge.isInstalled(context)},\"running\":${ShizukuBridge.isRunning()},\"granted\":${ShizukuBridge.isGranted()}}"
                     result.success(json)
                 }
                 "shizukuRequestPermission" -> {
-                    ShizukuBridge.requestPermission { granted -> result.success(granted) }
+                    result.success(ShizukuBridge.requestPermission())
                 }
                 "shizukuShell" -> {
                     val obj = try { org.json.JSONObject(argsJson) } catch (e: Exception) { org.json.JSONObject() }
