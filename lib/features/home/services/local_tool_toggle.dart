@@ -128,6 +128,24 @@ Future<void> setLocalToolEnabled(
     return;
   }
 
+
+  if (toolId == LocalToolNames.shizukuShell) {
+    if (!DeviceLocalTools.shizukuSupported) return;
+    final granted = await DeviceLocalTools.shizukuRequestPermission();
+    if (!granted) {
+      if (context.mounted) {
+        showAppSnackBar(
+          context,
+          message: 'Shizuku permission not granted.',
+          type: NotificationType.warning,
+        );
+      }
+      return;
+    }
+    await write(true);
+    return;
+  }
+
   if (toolId == LocalToolNames.screenTime &&
       DeviceLocalTools.screenTimeSupported) {
     final granted = await DeviceLocalTools.hasUsageStatsPermission();
