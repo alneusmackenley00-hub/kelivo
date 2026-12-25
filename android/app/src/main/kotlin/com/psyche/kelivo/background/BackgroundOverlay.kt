@@ -1,4 +1,4 @@
-package com.psyche.kelivo.background
+package com.psyche.kelivo.neck.background
 
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
@@ -30,7 +30,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import com.psyche.kelivo.R
+import com.psyche.kelivo.neck.R
 import java.io.File
 import kotlin.math.abs
 
