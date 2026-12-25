@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package com.psyche.kelivo.neck
 
 import android.content.ComponentName
 import android.content.Context
@@ -9,7 +9,7 @@ import android.os.Looper
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.webkit.MimeTypeMap
-import com.psyche.kelivo.workspace.WorkspaceDocumentsProvider
+import com.psyche.kelivo.neck.workspace.WorkspaceDocumentsProvider
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import org.json.JSONArray
