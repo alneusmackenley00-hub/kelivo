@@ -1,4 +1,4 @@
-package com.psyche.kelivo
+package com.psyche.kelivo.neck
 
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
