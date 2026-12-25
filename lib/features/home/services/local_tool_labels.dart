@@ -89,6 +89,8 @@ String localToolTitle(AppLocalizations l10n, String id) {
       return l10n.appControlTitle;
     case LocalToolNames.phoneControl:
       return l10n.phoneControlTitle;
+    case LocalToolNames.shizukuShell:
+      return 'Shizuku (ADB)';
     case LocalToolNames.browser:
       return l10n.browserToolTitle;
     case LocalToolNames.weather:
