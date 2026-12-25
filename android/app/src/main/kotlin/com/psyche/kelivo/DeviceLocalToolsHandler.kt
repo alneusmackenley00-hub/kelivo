@@ -1,4 +1,6 @@
-package com.psyche.kelivo
+package com.psyche.kelivo.neck
+
+import com.psyche.kelivo.neck.workspace.ShizukuBridge
 
 import android.Manifest
 import android.app.Activity
@@ -80,6 +82,19 @@ class DeviceLocalToolsHandler(private val context: Context) {
                     } catch (e: Exception) {
                         result.error("SETTINGS_UNAVAILABLE", e.message, null)
                     }
+                }
+                "shizukuStatus" -> {
+                    val json = "{\"running\":${ShizukuBridge.isRunning()},\"granted\":${ShizukuBridge.isGranted()},\"installed\":${ShizukuBridge.isInstalled()}}"
+                    result.success(json)
+                }
+                "shizukuRequestPermission" -> {
+                    ShizukuBridge.requestPermission { granted -> result.success(granted) }
+                }
+                "shizukuShell" -> {
+                    val obj = try { org.json.JSONObject(argsJson) } catch (e: Exception) { org.json.JSONObject() }
+                    val cmd = obj.optString("command", "")
+                    val timeout = obj.optLong("timeoutMs", 30000L)
+                    result.success(ShizukuBridge.shell(cmd, timeout))
                 }
                 "hasUsageStatsPermission" -> result.success(hasUsageStatsPermission())
                 "openUsageAccessSettings" -> {
