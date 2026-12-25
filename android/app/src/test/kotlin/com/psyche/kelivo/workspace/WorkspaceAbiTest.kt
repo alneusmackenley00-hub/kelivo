@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package com.psyche.kelivo.neck.workspace
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
