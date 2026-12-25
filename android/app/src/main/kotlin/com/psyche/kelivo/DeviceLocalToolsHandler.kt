@@ -88,13 +88,16 @@ class DeviceLocalToolsHandler(private val context: Context) {
                     result.success(json)
                 }
                 "shizukuRequestPermission" -> {
-                    result.success(ShizukuBridge.requestPermission())
+                    executor.execute {
+                        val granted = ShizukuBridge.requestPermission()
+                        mainHandler.post { result.success(granted) }
+                    }
                 }
                 "shizukuShell" -> {
                     val obj = try { org.json.JSONObject(argsJson) } catch (e: Exception) { org.json.JSONObject() }
                     val cmd = obj.optString("command", "")
                     val timeout = obj.optLong("timeoutMs", 30000L)
-                    result.success(ShizukuBridge.shell(cmd, timeout))
+                    runAsync(result) { ShizukuBridge.shell(cmd, timeout) }
                 }
                 "hasUsageStatsPermission" -> result.success(hasUsageStatsPermission())
                 "openUsageAccessSettings" -> {
