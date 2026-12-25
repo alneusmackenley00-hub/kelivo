@@ -1,4 +1,4 @@
-package com.psyche.kelivo.scheduled
+package com.psyche.kelivo.neck.scheduled
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
