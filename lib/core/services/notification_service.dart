@@ -107,7 +107,7 @@ class NotificationService {
       linux: LinuxInitializationSettings(defaultActionName: 'Kelivo'),
       windows: WindowsInitializationSettings(
         appName: 'Kelivo',
-        appUserModelId: 'com.psyche.kelivo',
+        appUserModelId: 'com.psyche.kelivo.neck',
         guid: '12bca841-3421-4e09-8e47-1ed7f2c23911',
       ),
     );
