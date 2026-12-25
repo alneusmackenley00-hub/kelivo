@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 
 import 'context_price_tier.dart';
-import 'time_pricing.dart';
 
 /// A configured provider and its logical model ID, before upstream overrides.
 typedef ModelRoute = ({String providerKey, String modelId});
@@ -565,7 +564,6 @@ class ModelPricing {
   final double? cacheWrite;
   final String currency;
   final List<ContextPriceTier> tiers;
-  final TimePricing? schedule;
 
   const ModelPricing({
     this.input,
@@ -574,19 +572,15 @@ class ModelPricing {
     this.cacheWrite,
     this.currency = 'USD',
     this.tiers = const [],
-    this.schedule,
   }) : perRequest = null;
 
-  const ModelPricing.perRequest(
-    double price, {
-    this.currency = 'USD',
-    this.schedule,
-  }) : perRequest = price,
-       input = null,
-       output = null,
-       cacheRead = null,
-       cacheWrite = null,
-       tiers = const [];
+  const ModelPricing.perRequest(double price, {this.currency = 'USD'})
+    : perRequest = price,
+      input = null,
+      output = null,
+      cacheRead = null,
+      cacheWrite = null,
+      tiers = const [];
 
   ModelPricing copyWith({
     double? input,
@@ -595,12 +589,10 @@ class ModelPricing {
     double? cacheWrite,
     String? currency,
     List<ContextPriceTier>? tiers,
-    TimePricing? schedule,
   }) {
     if (perRequest case final price?) {
       return ModelPricing.perRequest(
         price,
-        schedule: schedule ?? this.schedule,
         currency: currency ?? this.currency,
       );
     }
@@ -611,14 +603,12 @@ class ModelPricing {
       cacheWrite: cacheWrite ?? this.cacheWrite,
       currency: currency ?? this.currency,
       tiers: tiers ?? this.tiers,
-      schedule: schedule ?? this.schedule,
     );
   }
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       if (perRequest != null) 'perRequest': perRequest,
-      if (schedule != null) 'schedule': schedule!.toJson(),
       if (input != null) 'input': input,
       if (output != null) 'output': output,
       if (cacheRead != null) 'cacheRead': cacheRead,
@@ -631,13 +621,8 @@ class ModelPricing {
   factory ModelPricing.fromJson(Map json) {
     final currency = _asNonEmptyString(json['currency']) ?? 'USD';
     final price = _asDouble(json['perRequest']);
-    final schedule = TimePricing.parse(json['schedule']);
     if (price != null && price.isFinite && price >= 0) {
-      return ModelPricing.perRequest(
-        price,
-        currency: currency,
-        schedule: schedule,
-      );
+      return ModelPricing.perRequest(price, currency: currency);
     }
     return ModelPricing(
       input: _asDouble(json['input']),
@@ -646,7 +631,6 @@ class ModelPricing {
       cacheWrite: _asDouble(json['cacheWrite']),
       currency: currency,
       tiers: ContextPriceTier.parseList(json['tiers']),
-      schedule: schedule,
     );
   }
 
@@ -661,7 +645,6 @@ class ModelPricing {
             cacheRead == other.cacheRead &&
             cacheWrite == other.cacheWrite &&
             currency == other.currency &&
-            schedule == other.schedule &&
             listEquals(tiers, other.tiers));
   }
 
@@ -674,7 +657,6 @@ class ModelPricing {
     cacheWrite,
     currency,
     Object.hashAll(tiers),
-    schedule,
   );
 }
 
