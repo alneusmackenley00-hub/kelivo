@@ -291,10 +291,7 @@ class _TokenDisplayWidgetState extends State<TokenDisplayWidget>
     final id = widget.data.messageId;
     if (id != null &&
         _requestedId != id &&
-        (_isShowing ||
-            wholeTurn ||
-            widget.data.last == null ||
-            price?.schedule != null) &&
+        (_isShowing || wholeTurn || widget.data.last == null) &&
         widget.data.needsRequests(price)) {
       unawaited(_loadRequests(id));
     }
