@@ -1,4 +1,4 @@
-package com.psyche.kelivo.workspace
+package com.psyche.kelivo.neck.workspace
 
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
